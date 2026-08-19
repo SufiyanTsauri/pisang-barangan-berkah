@@ -102,35 +102,36 @@ body {
 .hero {
     margin-top: 80px;
     min-height: 90vh;
-    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
 }
 
-.hero::before {
-    content: '';
+.hero-banner {
     position: absolute;
-    width: 500px;
-    height: 500px;
-    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
-    border-radius: 50%;
-    top: -250px;
-    right: -150px;
-    opacity: 0.1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
 }
 
-.hero::after {
-    content: '';
+.banner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.banner-overlay {
     position: absolute;
-    width: 400px;
-    height: 400px;
-    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
-    border-radius: 50%;
-    bottom: -200px;
-    left: -100px;
-    opacity: 0.1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(232, 245, 233, 0.95) 0%, rgba(241, 248, 233, 0.92) 100%);
+    z-index: 1;
 }
 
 .hero-container {
@@ -142,7 +143,7 @@ body {
     gap: 60px;
     align-items: center;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .hero-content h5 {
@@ -263,8 +264,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 5rem;
+    overflow: hidden;
     animation: float 3s ease-in-out infinite;
+}
+
+.hero-image-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
 }
 
 @keyframes float {
@@ -322,14 +330,20 @@ body {
 }
 
 .about-image {
-    background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
     border-radius: 30px;
     height: 400px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 8rem;
+    overflow: hidden;
     box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
 }
 
 .about-text h3 {
